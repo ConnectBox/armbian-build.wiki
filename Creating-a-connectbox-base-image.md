@@ -20,8 +20,9 @@ Most of this expands on the [Armbian docs for building an image](https://docs.ar
 6. wait while the components download and build (this may take a few hours depending on the speed of your machine and of your internet connection)
 7. The final image is in `/home/vagrant/armbian-build/output/images`. It will look something like `Armbian_5.41_Nanopineo_Ubuntu_xenial_next_4.14.34.img` with possibly different version numbers for Armbian and the kernel. Rename it by adding `-YYMMDD` to the end e.g. `Armbian_5.41_Nanopineo_Ubuntu_xenial_next_4.14.34-180416.img`. You can copy it to the host machine using the `/vagrant` mount point on the VM.
 8. Compress the image: `7z a -t7z -m0=lzma -mx=9 -mfb=64 -md=32m -ms=on <imagename>-<YYMMDD>.img.7z <imagename>-<YYMMDD>.img`
-9. Create a release in GitHub with the form `base-image-YYMMDD`
-10. Upload.
+9. Tag the repository with a tag of the form `base-image-YYMMDD`. `git push —-tags`
+10. Create a release in GitHub with the form `base-image-YYMMDD`
+10. Upload the image into that release.
 
 
 
