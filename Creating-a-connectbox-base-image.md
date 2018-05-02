@@ -8,14 +8,12 @@ Most of this expands on the [Armbian docs for building an image](https://docs.ar
 2. Install Vagrant
 3. Install the vagrant disk size plugin `vagrant plugin install vagrant-disksize`
 4. Initialise the your build VM: `vagrant up`
-5. Login to the VM with `vagrant ssh`
-6. `cd armbian`
-7. Switch the repo to point to the connectbox fork `sudo git remote set-url origin https://github.com/ConnectBox/armbian-build.git`  (https rather than ssh is deliberate)
 
 # Each time
 2. In the root of the repo, run `vagrant up` (only necessary if the VM isn’t already running)
-3. Login to the machine with `vagrant ssh`
-3. `cd armbian`
+5. Login to the VM with `vagrant ssh`
+6. `cd armbian`
+7. Switch the repo to point to the connectbox fork `sudo git remote set-url origin https://github.com/ConnectBox/armbian-build.git`  (https rather than ssh is deliberate)
 4. `sudo git pull` to get the latest changes
 5. `sudo ./compile.sh connectbox-nanopineo` or `sudo ./compile.sh connectbox-opizeroplus2`
 6. wait while the components download and build (this may take a few hours depending on the speed of your machine and of your internet connection)
